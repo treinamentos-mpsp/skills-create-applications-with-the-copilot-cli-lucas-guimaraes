@@ -1,6 +1,11 @@
 'use strict';
 
-const { add, subtract, multiply, divide } = require('../calculator');
+const {
+  addition: add,
+  subtraction: subtract,
+  multiplication: multiply,
+  division: divide,
+} = require('../calculator');
 
 describe('add', () => {
   test('soma exemplo da imagem: 2 + 3 = 5', () => {

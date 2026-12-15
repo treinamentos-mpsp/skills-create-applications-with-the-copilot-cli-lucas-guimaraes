@@ -3,32 +3,37 @@
 
 /**
  * Calculadora CLI com as quatro operações básicas:
- *   - add:      adição         (ex.: node src/calculator.js add 2 3)
- *   - subtract: subtração      (ex.: node src/calculator.js subtract 5 2)
- *   - multiply: multiplicação  (ex.: node src/calculator.js multiply 4 3)
- *   - divide:   divisão        (ex.: node src/calculator.js divide 8 2)
+ *   - add:      addition       (ex.: node src/calculator.js add 2 3)
+ *   - subtract: subtraction    (ex.: node src/calculator.js subtract 5 2)
+ *   - multiply: multiplication (ex.: node src/calculator.js multiply 4 3)
+ *   - divide:   division       (ex.: node src/calculator.js divide 8 2)
  */
 
-function add(a, b) {
+function addition(a, b) {
   return a + b;
 }
 
-function subtract(a, b) {
+function subtraction(a, b) {
   return a - b;
 }
 
-function multiply(a, b) {
+function multiplication(a, b) {
   return a * b;
 }
 
-function divide(a, b) {
+function division(a, b) {
   if (b === 0) {
     throw new Error('Divisão por zero não é permitida.');
   }
   return a / b;
 }
 
-const operations = { add, subtract, multiply, divide };
+const operations = {
+  add: addition,
+  subtract: subtraction,
+  multiply: multiplication,
+  divide: division,
+};
 
 function main(argv) {
   const [operation, rawA, rawB] = argv;
@@ -58,4 +63,4 @@ if (require.main === module) {
   process.exitCode = main(process.argv.slice(2));
 }
 
-module.exports = { add, subtract, multiply, divide };
+module.exports = { addition, subtraction, multiplication, division };
