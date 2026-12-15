@@ -5,6 +5,9 @@ const {
   subtraction: subtract,
   multiplication: multiply,
   division: divide,
+  modulo,
+  power,
+  squareRoot,
 } = require('../calculator');
 
 describe('add', () => {
@@ -104,5 +107,91 @@ describe('divide', () => {
 
   test('lança erro ao dividir zero por zero', () => {
     expect(() => divide(0, 0)).toThrow('Divisão por zero não é permitida.');
+  });
+});
+
+describe('modulo', () => {
+  test('exemplo da imagem: 5 % 2 = 1', () => {
+    expect(modulo(5, 2)).toBe(1);
+  });
+
+  test('resto zero quando divisão é exata', () => {
+    expect(modulo(10, 5)).toBe(0);
+  });
+
+  test('dividendo menor que divisor retorna o próprio dividendo', () => {
+    expect(modulo(2, 5)).toBe(2);
+  });
+
+  test('resto acompanha o sinal do dividendo', () => {
+    expect(modulo(-5, 2)).toBe(-1);
+  });
+
+  test('módulo com decimais', () => {
+    expect(modulo(5.5, 2)).toBeCloseTo(1.5);
+  });
+
+  test('lança erro ao calcular módulo por zero', () => {
+    expect(() => modulo(5, 0)).toThrow('Módulo por zero não é permitido.');
+  });
+});
+
+describe('power', () => {
+  test('exemplo da imagem: 2 ^ 3 = 8', () => {
+    expect(power(2, 3)).toBe(8);
+  });
+
+  test('qualquer número elevado a zero resulta em 1', () => {
+    expect(power(7, 0)).toBe(1);
+  });
+
+  test('elevado a um retorna a própria base', () => {
+    expect(power(9, 1)).toBe(9);
+  });
+
+  test('expoente negativo resulta em fração', () => {
+    expect(power(2, -2)).toBe(0.25);
+  });
+
+  test('base negativa com expoente par resulta em positivo', () => {
+    expect(power(-2, 2)).toBe(4);
+  });
+
+  test('base negativa com expoente ímpar resulta em negativo', () => {
+    expect(power(-2, 3)).toBe(-8);
+  });
+
+  test('expoente fracionário calcula raiz', () => {
+    expect(power(9, 0.5)).toBe(3);
+  });
+});
+
+describe('squareRoot', () => {
+  test('exemplo da imagem: √16 = 4', () => {
+    expect(squareRoot(16)).toBe(4);
+  });
+
+  test('raiz de zero é zero', () => {
+    expect(squareRoot(0)).toBe(0);
+  });
+
+  test('raiz de um é um', () => {
+    expect(squareRoot(1)).toBe(1);
+  });
+
+  test('raiz de número não quadrado perfeito', () => {
+    expect(squareRoot(2)).toBeCloseTo(1.41421, 5);
+  });
+
+  test('raiz de decimal', () => {
+    expect(squareRoot(0.25)).toBe(0.5);
+  });
+
+  test('lança erro para raiz de número negativo', () => {
+    expect(() => squareRoot(-1)).toThrow('Raiz quadrada de número negativo não é permitida.');
+  });
+
+  test('lança erro para raiz de número negativo decimal', () => {
+    expect(() => squareRoot(-0.5)).toThrow('Raiz quadrada de número negativo não é permitida.');
   });
 });

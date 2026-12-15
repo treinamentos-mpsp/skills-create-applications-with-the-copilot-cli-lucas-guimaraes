@@ -7,6 +7,9 @@
  *   - subtract: subtraction    (ex.: node src/calculator.js subtract 5 2)
  *   - multiply: multiplication (ex.: node src/calculator.js multiply 4 3)
  *   - divide:   division       (ex.: node src/calculator.js divide 8 2)
+ *   - modulo:   resto da divisão (ex.: node src/calculator.js modulo 10 3)
+ *   - power:    exponenciação  (ex.: node src/calculator.js power 2 8)
+ *   - squareRoot: raiz quadrada de um número (somente como função exportada)
  */
 
 function addition(a, b) {
@@ -28,11 +31,31 @@ function division(a, b) {
   return a / b;
 }
 
+function modulo(a, b) {
+  if (b === 0) {
+    throw new Error('Módulo por zero não é permitido.');
+  }
+  return a % b;
+}
+
+function power(base, exponent) {
+  return base ** exponent;
+}
+
+function squareRoot(n) {
+  if (n < 0) {
+    throw new Error('Raiz quadrada de número negativo não é permitida.');
+  }
+  return Math.sqrt(n);
+}
+
 const operations = {
   add: addition,
   subtract: subtraction,
   multiply: multiplication,
   divide: division,
+  modulo,
+  power,
 };
 
 function main(argv) {
@@ -63,4 +86,4 @@ if (require.main === module) {
   process.exitCode = main(process.argv.slice(2));
 }
 
-module.exports = { addition, subtraction, multiplication, division };
+module.exports = { addition, subtraction, multiplication, division, modulo, power, squareRoot };
